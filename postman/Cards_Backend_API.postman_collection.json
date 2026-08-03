@@ -1,0 +1,62 @@
+{
+  "info": {
+    "name": "Cards Backend API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Cards - Pagination",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cards?page=0"
+      }
+    },
+    {
+      "name": "Create Card",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cardNumber\": \"7777888899990000\",\n    \"cardHolderName\": \"Test User\",\n    \"cardType\": \"CREDIT\",\n    \"status\": \"ACTIVE\"\n}"
+        },
+        "url": "{{baseUrl}}/cards"
+      }
+    },
+    {
+      "name": "Update Card",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cardNumber\": \"7777888899990000\",\n    \"cardHolderName\": \"Updated User\",\n    \"cardType\": \"DEBIT\",\n    \"status\": \"ACTIVE\"\n}"
+        },
+        "url": "{{baseUrl}}/cards/1"
+      }
+    },
+    {
+      "name": "External API Call",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/cards/external"
+      }
+    }
+  ]
+}
